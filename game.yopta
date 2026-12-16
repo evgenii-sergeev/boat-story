@@ -1,0 +1,974 @@
+// ШЛЮПОШНАЯ ИСТОРИЯ
+// Игра написана на YoptaScript. Чисто по понятиям.
+
+гыы N внатуре 10 нахуй
+гыы PX внатуре 4 нахуй
+гыы CELL внатуре 32 нахуй
+гыы FLEET внатуре [4, 3, 3, 2, 2, 2, 1, 1, 1, 1] нахуй
+гыы LETTERS внатуре ["А", "Б", "В", "Г", "Д", "Е", "Ж", "З", "И", "К"] нахуй
+
+// Палитра для пиксельных спрайтов
+гыы PAL внатуре жЫ
+    b: "#1d4e89",
+    B: "#173f70",
+    w: "#5fa8e8",
+    d: "#22252b",
+    l: "#d5dae2",
+    g: "#8f959f",
+    G: "#5d636c",
+    r: "#e0301e",
+    o: "#ff8c1a",
+    y: "#ffd23f",
+    W: "#ffffff",
+    s: "#a9d4ff",
+    k: "#111111",
+    c: "#2a2a2a",
+    C: "#4a4a4a",
+    f: "#f1c27d",
+    F: "#c68e5a",
+    e: "#111111",
+    m: "#7a2e1f",
+    t: "#1f3fbf",
+    n: "#ffffff"
+есть нахуй
+
+гыы WRECK внатуре жЫ l: "#6b5a52", g: "#4a3b35", G: "#2e2420", d: "#140e0c" есть нахуй
+
+гыы SPR внатуре жЫ
+    water0: [
+        "bbbbbbbb",
+        "bbbbbbbb",
+        "bwwbbbbb",
+        "wbbwbbbb",
+        "bbbbbbbb",
+        "bbbbbwwb",
+        "bbbbwbbw",
+        "bbbbbbbb"
+    ],
+    water1: [
+        "bbbbbbbb",
+        "bbbbbbbb",
+        "bbwwbbbb",
+        "bwbbwbbb",
+        "bbbbbbbb",
+        "bbbbbbww",
+        "bbbbbwbb",
+        "bbbbbbbb"
+    ],
+    shipL: [
+        "........",
+        ".ddddddd",
+        "dlllllll",
+        "dggggggg",
+        "dggdggdg",
+        "dGGGGGGG",
+        ".ddddddd",
+        "........"
+    ],
+    shipM: [
+        "........",
+        "dddddddd",
+        "llllllll",
+        "gggggggg",
+        "ggdggdgg",
+        "GGGGGGGG",
+        "dddddddd",
+        "........"
+    ],
+    shipR: [
+        "........",
+        "dddddd..",
+        "lllllld.",
+        "ggggggld",
+        "ggdgggGd",
+        "GGGGGGd.",
+        "dddddd..",
+        "........"
+    ],
+    ship1: [
+        "........",
+        "..dddd..",
+        ".dlllld.",
+        "dggggggd",
+        "dgdggdgd",
+        ".dGGGGd.",
+        "..dddd..",
+        "........"
+    ],
+    fire0: [
+        "........",
+        "...r....",
+        "..ror...",
+        ".royor.r",
+        ".ryyyor.",
+        "ryyWyyr.",
+        ".roooor.",
+        "........"
+    ],
+    fire1: [
+        "........",
+        "....r...",
+        "...ror..",
+        "r.royor.",
+        ".royyyr.",
+        ".ryyWyyr",
+        ".roooor.",
+        "........"
+    ],
+    splash: [
+        "........",
+        "...ss...",
+        "..sWWs..",
+        ".sW..Ws.",
+        ".sW..Ws.",
+        "..sWWs..",
+        "...ss...",
+        "........"
+    ],
+    aim: [
+        "yy....yy",
+        "y......y",
+        "........",
+        "...yy...",
+        "...yy...",
+        "........",
+        "y......y",
+        "yy....yy"
+    ],
+    pacan0: [
+        "................",
+        ".....cccccc.....",
+        "....cCCCCCCc....",
+        "...cccccccccc...",
+        "...cccccccccccc.",
+        "...ffffffffff...",
+        "...ffeeffeeff...",
+        "...ffffffffff...",
+        "...fffFFFffff...",
+        "...ffmmmmmmff...",
+        "....ffffffff....",
+        ".....FFFFFF.....",
+        "...tttttttttt...",
+        "..ttnttttttntt..",
+        "..ttnttttttntt..",
+        "..ttnttttttntt.."
+    ],
+    pacan1: [
+        "................",
+        ".....cccccc.....",
+        "....cCCCCCCc....",
+        "...cccccccccc...",
+        "...cccccccccccc.",
+        "...ffffffffff...",
+        "...ffeeffeeff...",
+        "...ffffffffff...",
+        "...fffFFFffff...",
+        "...fffmmmmfff...",
+        "....ffmmmmff....",
+        ".....FFFFFF.....",
+        "...tttttttttt...",
+        "..ttnttttttntt..",
+        "..ttnttttttntt..",
+        "..ttnttttttntt.."
+    ]
+есть нахуй
+
+// ===== Рисовалка =====
+
+йопта drawSprite(ctx, spr, x, y, чётчеНа, rot, over) жЫ
+    гыы size внатуре spr.писькомер нахуй
+    го (гыы py внатуре 0 нахуй py хуёвей size нахуй pyплюсуюНа) жЫ
+        го (гыы px внатуре 0 нахуй px хуёвей size нахуй pxплюсуюНа) жЫ
+            гыы ch внатуре spr[py].обаЁба(px) нахуй
+            вилкойвглаз (ch чёткоровно ".") жЫ
+                двигай нахуй
+            есть
+            гыы col внатуре (over ичо over[ch]) иличо PAL[ch] нахуй
+            гыы dx внатуре px нахуй
+            гыы dy внатуре py нахуй
+            вилкойвглаз (rot) жЫ
+                dx внатуре size - 1 - py нахуй
+                dy внатуре px нахуй
+            есть
+            ctx.кончитьСтруйкой внатуре col нахуй
+            ctx.обкончатьДоску(x + dx * чётчеНа, y + dy * чётчеНа, чётчеНа, чётчеНа) нахуй
+        есть
+    есть
+есть
+
+// ===== Доска =====
+
+йопта makeBoard() жЫ
+    гыы cells внатуре [] нахуй
+    го (гыы i внатуре 0 нахуй i хуёвей N * N нахуй iплюсуюНа) жЫ
+        cells.пупок(жЫ ship: -1, shot: нетрулио есть) нахуй
+    есть
+    отвечаю жЫ cells: cells, ships: [] есть нахуй
+есть
+
+йопта inside(x, y) жЫ
+    отвечаю x поцик 0 ичо y поцик 0 ичо x хуёвей N ичо y хуёвей N нахуй
+есть
+
+йопта shipCells(x, y, size, horiz) жЫ
+    гыы res внатуре [] нахуй
+    го (гыы i внатуре 0 нахуй i хуёвей size нахуй iплюсуюНа) жЫ
+        гыы cx внатуре horiz ? x + i : x нахуй
+        гыы cy внатуре horiz ? y : y + i нахуй
+        res.пупок([cx, cy]) нахуй
+    есть
+    отвечаю res нахуй
+есть
+
+йопта canPlace(board, x, y, size, horiz) жЫ
+    гыы list внатуре shipCells(x, y, size, horiz) нахуй
+    го (гыы i внатуре 0 нахуй i хуёвей list.писькомер нахуй iплюсуюНа) жЫ
+        гыы cx внатуре list[i][0] нахуй
+        гыы cy внатуре list[i][1] нахуй
+        вилкойвглаз (чобляinside(cx, cy)) жЫ
+            отвечаю нетрулио нахуй
+        есть
+        го (гыы dy внатуре -1 нахуй dy поц 1 нахуй dyплюсуюНа) жЫ
+            го (гыы dx внатуре -1 нахуй dx поц 1 нахуй dxплюсуюНа) жЫ
+                гыы nx внатуре cx + dx нахуй
+                гыы ny внатуре cy + dy нахуй
+                вилкойвглаз (inside(nx, ny) ичо board.cells[ny * N + nx].ship чобляоднахуйня -1) жЫ
+                    отвечаю нетрулио нахуй
+                есть
+            есть
+        есть
+    есть
+    отвечаю трулио нахуй
+есть
+
+йопта placeShip(board, x, y, size, horiz) жЫ
+    гыы id внатуре board.ships.писькомер нахуй
+    гыы list внатуре shipCells(x, y, size, horiz) нахуй
+    гыы idx внатуре [] нахуй
+    го (гыы i внатуре 0 нахуй i хуёвей list.писькомер нахуй iплюсуюНа) жЫ
+        гыы k внатуре list[i][1] * N + list[i][0] нахуй
+        board.cells[k].ship внатуре id нахуй
+        idx.пупок(k) нахуй
+    есть
+    board.ships.пупок(жЫ x: x, y: y, size: size, horiz: horiz, cells: idx, hits: 0, sunk: нетрулио есть) нахуй
+есть
+
+йопта randomFleet(board) жЫ
+    го (гыы s внатуре board.ships.писькомер нахуй s хуёвей FLEET.писькомер нахуй sплюсуюНа) жЫ
+        гыы size внатуре FLEET[s] нахуй
+        гыы tries внатуре 0 нахуй
+        потрещим (трулио) жЫ
+            triesплюсуюНа нахуй
+            вилкойвглаз (tries пизже 2000) жЫ
+                отвечаю нетрулио нахуй
+            есть
+            гыы horiz внатуре Очканавт.шара() хуёвей 0.5 нахуй
+            гыы x внатуре Очканавт.бабкиГони(Очканавт.шара() * N) нахуй
+            гыы y внатуре Очканавт.бабкиГони(Очканавт.шара() * N) нахуй
+            вилкойвглаз (canPlace(board, x, y, size, horiz)) жЫ
+                placeShip(board, x, y, size, horiz) нахуй
+                харэ нахуй
+            есть
+        есть
+    есть
+    отвечаю трулио нахуй
+есть
+
+йопта fullRandomBoard() жЫ
+    потрещим (трулио) жЫ
+        гыы b внатуре makeBoard() нахуй
+        вилкойвглаз (randomFleet(b)) жЫ
+            отвечаю b нахуй
+        есть
+    есть
+есть
+
+йопта shipsAlive(board) жЫ
+    гыы cnt внатуре 0 нахуй
+    го (гыы i внатуре 0 нахуй i хуёвей board.ships.писькомер нахуй iплюсуюНа) жЫ
+        вилкойвглаз (чобляboard.ships[i].sunk) жЫ
+            cntплюсуюНа нахуй
+        есть
+    есть
+    отвечаю cnt нахуй
+есть
+
+// выстрел: miss / hit / sunk
+йопта fire(board, k) жЫ
+    гыы cell внатуре board.cells[k] нахуй
+    cell.shot внатуре трулио нахуй
+    вилкойвглаз (cell.ship чёткоровно -1) жЫ
+        отвечаю "miss" нахуй
+    есть
+    гыы ship внатуре board.ships[cell.ship] нахуй
+    ship.hitsплюсуюНа нахуй
+    вилкойвглаз (ship.hits хуёвей ship.size) жЫ
+        отвечаю "hit" нахуй
+    есть
+    ship.sunk внатуре трулио нахуй
+    // вокруг утопленного всё помечаем мимо
+    го (гыы i внатуре 0 нахуй i хуёвей ship.cells.писькомер нахуй iплюсуюНа) жЫ
+        гыы cx внатуре ship.cells[i] % N нахуй
+        гыы cy внатуре Очканавт.бабкиГони(ship.cells[i] / N) нахуй
+        го (гыы dy внатуре -1 нахуй dy поц 1 нахуй dyплюсуюНа) жЫ
+            го (гыы dx внатуре -1 нахуй dx поц 1 нахуй dxплюсуюНа) жЫ
+                вилкойвглаз (inside(cx + dx, cy + dy)) жЫ
+                    board.cells[(cy + dy) * N + cx + dx].shot внатуре трулио нахуй
+                есть
+            есть
+        есть
+    есть
+    отвечаю "sunk" нахуй
+есть
+
+// ===== Мозги чушпана (бот) =====
+
+гыы ai внатуре жЫ hits: [] есть нахуй
+
+йопта aiPick(board) жЫ
+    гыы free внатуре йопта (x, y) жЫ
+        отвечаю inside(x, y) ичо чобляboard.cells[y * N + x].shot нахуй
+    есть нахуй
+    вилкойвглаз (ai.hits.писькомер пизже 0) жЫ
+        гыы cand внатуре [] нахуй
+        вилкойвглаз (ai.hits.писькомер чёткоровно 1) жЫ
+            гыы hx внатуре ai.hits[0] % N нахуй
+            гыы hy внатуре Очканавт.бабкиГони(ai.hits[0] / N) нахуй
+            гыы dirs внатуре [[1, 0], [-1, 0], [0, 1], [0, -1]] нахуй
+            го (гыы i внатуре 0 нахуй i хуёвей dirs.писькомер нахуй iплюсуюНа) жЫ
+                вилкойвглаз (free(hx + dirs[i][0], hy + dirs[i][1])) жЫ
+                    cand.пупок((hy + dirs[i][1]) * N + hx + dirs[i][0]) нахуй
+                есть
+            есть
+        есть иливжопураз жЫ
+            гыы sorted внатуре ai.hits.поделитьСемки().сидор(йопта (a, b) жЫ
+                отвечаю a - b нахуй
+            есть) нахуй
+            гыы first внатуре sorted[0] нахуй
+            гыы last внатуре sorted[sorted.писькомер - 1] нахуй
+            гыы fx внатуре first % N нахуй
+            гыы fy внатуре Очканавт.бабкиГони(first / N) нахуй
+            гыы lx внатуре last % N нахуй
+            гыы ly внатуре Очканавт.бабкиГони(last / N) нахуй
+            вилкойвглаз (fy чёткоровно ly) жЫ
+                вилкойвглаз (free(fx - 1, fy)) жЫ
+                    cand.пупок(fy * N + fx - 1) нахуй
+                есть
+                вилкойвглаз (free(lx + 1, ly)) жЫ
+                    cand.пупок(ly * N + lx + 1) нахуй
+                есть
+            есть иливжопураз жЫ
+                вилкойвглаз (free(fx, fy - 1)) жЫ
+                    cand.пупок((fy - 1) * N + fx) нахуй
+                есть
+                вилкойвглаз (free(lx, ly + 1)) жЫ
+                    cand.пупок((ly + 1) * N + lx) нахуй
+                есть
+            есть
+        есть
+        вилкойвглаз (cand.писькомер пизже 0) жЫ
+            отвечаю cand[Очканавт.бабкиГони(Очканавт.шара() * cand.писькомер)] нахуй
+        есть
+    есть
+    // охота по шахматке, а если всё — любую свободную
+    гыы pool внатуре [] нахуй
+    гыы any внатуре [] нахуй
+    го (гыы y внатуре 0 нахуй y хуёвей N нахуй yплюсуюНа) жЫ
+        го (гыы x внатуре 0 нахуй x хуёвей N нахуй xплюсуюНа) жЫ
+            вилкойвглаз (free(x, y)) жЫ
+                any.пупок(y * N + x) нахуй
+                вилкойвглаз ((x + y) % 2 чёткоровно 0) жЫ
+                    pool.пупок(y * N + x) нахуй
+                есть
+            есть
+        есть
+    есть
+    вилкойвглаз (pool.писькомер чёткоровно 0) жЫ
+        pool внатуре any нахуй
+    есть
+    отвечаю pool[Очканавт.бабкиГони(Очканавт.шара() * pool.писькомер)] нахуй
+есть
+
+// ===== Звуки (8 бит) =====
+
+гыы audio внатуре порожняк нахуй
+гыы soundOn внатуре трулио нахуй
+
+йопта beep(freq, dur, type, slide, delay) жЫ
+    вилкойвглаз (чобляsoundOn) жЫ
+        отвечаю нахуй
+    есть
+    побратски жЫ
+        вилкойвглаз (чобляaudio) жЫ
+            audio внатуре захуярить (ебало.AudioContext иличо ебало.webkitAudioContext)() нахуй
+        есть
+        гыы t0 внатуре audio.currentTime + (delay иличо 0) нахуй
+        гыы osc внатуре audio.createOscillator() нахуй
+        гыы gain внатуре audio.createGain() нахуй
+        osc.type внатуре type иличо "square" нахуй
+        osc.frequency.setValueAtTime(freq, t0) нахуй
+        вилкойвглаз (slide) жЫ
+            osc.frequency.exponentialRampToValueAtTime(slide, t0 + dur) нахуй
+        есть
+        gain.gain.setValueAtTime(0.08, t0) нахуй
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur) нахуй
+        osc.connect(gain) нахуй
+        gain.connect(audio.destination) нахуй
+        osc.start(t0) нахуй
+        osc.стопээ(t0 + dur) нахуй
+    есть аченетак (err) жЫ
+        soundOn внатуре нетрулио нахуй
+    есть
+есть
+
+гыы sfx внатуре жЫ
+    shot: йопта () жЫ
+        beep(880, 0.08, "square", 440) нахуй
+    есть,
+    miss: йопта () жЫ
+        beep(300, 0.15, "triangle", 120) нахуй
+    есть,
+    hit: йопта () жЫ
+        beep(160, 0.25, "sawtooth", 50) нахуй
+    есть,
+    sunk: йопта () жЫ
+        beep(523, 0.12, "square", 0, 0) нахуй
+        beep(392, 0.12, "square", 0, 0.12) нахуй
+        beep(262, 0.3, "square", 80, 0.24) нахуй
+    есть,
+    win: йопта () жЫ
+        гыы notes внатуре [523, 659, 784, 1046, 784, 1046] нахуй
+        го (гыы i внатуре 0 нахуй i хуёвей notes.писькомер нахуй iплюсуюНа) жЫ
+            beep(notes[i], 0.14, "square", 0, i * 0.13) нахуй
+        есть
+    есть,
+    lose: йопта () жЫ
+        гыы notes внатуре [392, 330, 262, 196] нахуй
+        го (гыы i внатуре 0 нахуй i хуёвей notes.писькомер нахуй iплюсуюНа) жЫ
+            beep(notes[i], 0.25, "triangle", 0, i * 0.22) нахуй
+        есть
+    есть,
+    place: йопта () жЫ
+        beep(660, 0.05, "square") нахуй
+    есть,
+    nope: йопта () жЫ
+        beep(110, 0.12, "square") нахуй
+    есть
+есть нахуй
+
+// ===== Базар (тексты) =====
+
+гыы PHRASES внатуре жЫ
+    place: [
+        "Расставляй корыта, братишка. Тыкай по своей хате.",
+        "Ставь лоханки, не стесняйся. Пробел или правая кнопка — крутануть."
+    ],
+    badPlace: [
+        "Э, сюда не влезет, не гони!",
+        "Корыта впритык не ставят, это не по понятиям.",
+        "Слышь, тут уже занято. Глаза разуй."
+    ],
+    ready: [
+        "Флот на месте. Жми «ПОГНАЛИ», йопта!"
+    ],
+    yourTurn: [
+        "Твой ход. Вали по хате чушпана!",
+        "Давай, шмаляй, не тормози.",
+        "Ну чё, куда влепим?"
+    ],
+    youMiss: [
+        "Мимо, косой. Чушпан ржёт.",
+        "Молоко! Ты чё, с закрытыми глазами?",
+        "В воду, как в копеечку. Мимо."
+    ],
+    youHit: [
+        "Есть контакт! Красава, давай ещё.",
+        "Влепил, внатуре! Добивай.",
+        "Хрясь! Попал, шмаляй дальше."
+    ],
+    youSunk: [
+        "Корыто чушпана на дне. Уважуха!",
+        "Утопил, йопта! Чётко сработал.",
+        "Буль-буль! Минус лоханка у чушпана."
+    ],
+    aiThink: [
+        "Чушпан чешет репу...",
+        "Чушпан целится, семки грызёт...",
+        "Чушпан чё-то задумал..."
+    ],
+    aiMiss: [
+        "Чушпан промазал. Лошара!",
+        "Чушпан шмальнул в молоко. Ха!",
+        "Мимо у чушпана. Твой ход."
+    ],
+    aiHit: [
+        "Ай, чушпан влепил по твоему корыту!",
+        "Опа, тебе прилетело. Неприятно.",
+        "Чушпан попал, щас добивать будет."
+    ],
+    aiSunk: [
+        "Чушпан утопил твоё корыто. Обидно, слышь.",
+        "Минус лоханка. Чушпан радуется, гад."
+    ],
+    win: [
+        "ТЫ РЕАЛЬНЫЙ ПАЦАН! Весь флот чушпана на дне. Уважуха от района!"
+    ],
+    lose: [
+        "ТЕБЯ ОПУСТИЛИ НА ДНО. Чушпан победил, не по понятиям вышло..."
+    ]
+есть нахуй
+
+йопта say(kind) жЫ
+    гыы list внатуре PHRASES[kind] нахуй
+    гыы txt внатуре list[Очканавт.бабкиГони(Очканавт.шара() * list.писькомер)] нахуй
+    setStatus(txt) нахуй
+    отвечаю txt нахуй
+есть
+
+// ===== Состояние =====
+
+гыы state внатуре жЫ
+    phase: "place",
+    turn: "player",
+    me: makeBoard(),
+    foe: fullRandomBoard(),
+    horiz: трулио,
+    hover: -1,
+    hoverFoe: -1,
+    frame: 0,
+    talk: 0,
+    myShots: 0,
+    myHits: 0,
+    foeShots: 0,
+    foeHits: 0
+есть нахуй
+
+гыы el внатуре жЫесть нахуй
+
+йопта $(id) жЫ
+    отвечаю ксива.вычислитьЛохаПоНомеру(id) нахуй
+есть
+
+йопта setStatus(txt) жЫ
+    el.status.ухтыжёптыжМалява внатуре txt нахуй
+    state.talk внатуре 6 нахуй
+есть
+
+йопта чмо(txt, cls) жЫ
+    гыы li внатуре ксива.намутитьЛошка("li") нахуй
+    li.ухтыжёптыжМалява внатуре txt нахуй
+    вилкойвглаз (cls) жЫ
+        li.className внатуре cls нахуй
+    есть
+    el.чмо.вставитьПездюкаДо(li, el.чмо.первыйПездюк) нахуй
+    потрещим (el.чмо.пездюки.писькомер пизже 7) жЫ
+        el.чмо.уебатьПездюка(el.чмо.последнийПездюк) нахуй
+    есть
+есть
+
+йопта coordName(k) жЫ
+    отвечаю LETTERS[k % N] + (Очканавт.бабкиГони(k / N) + 1) нахуй
+есть
+
+// ===== Рендер =====
+
+йопта drawBoard(canvas, board, isFoe) жЫ
+    гыы ctx внатуре canvas.снятьСкальп("2d") нахуй
+    ctx.включитьРазмытиеЕбала внатуре нетрулио нахуй
+    ctx.кончитьСтруйкой внатуре "#0b1022" нахуй
+    ctx.обкончатьДоску(0, 0, canvas.жирный, canvas.длинный) нахуй
+
+    ctx.кончитьСтруйкой внатуре "#ffd23f" нахуй
+    ctx.говномПоСтене внатуре "10px 'Press Start 2P', monospace" нахуй
+    ctx.выровнитьБазар внатуре "center" нахуй
+    ctx.поставитьБазар внатуре "middle" нахуй
+    го (гыы i внатуре 0 нахуй i хуёвей N нахуй iплюсуюНа) жЫ
+        ctx.обкончатьБуквы(LETTERS[i], CELL * (i + 1) + CELL / 2, CELL / 2 + 2) нахуй
+        ctx.обкончатьБуквы(String(i + 1), CELL / 2, CELL * (i + 1) + CELL / 2 + 1) нахуй
+    есть
+
+    гыы waterFrame внатуре state.frame % 2 чёткоровно 0 ? SPR.water0 : SPR.water1 нахуй
+    гыы fireFrame внатуре state.frame % 2 чёткоровно 0 ? SPR.fire0 : SPR.fire1 нахуй
+    гыы reveal внатуре state.phase чёткоровно "over" нахуй
+
+    го (гыы y внатуре 0 нахуй y хуёвей N нахуй yплюсуюНа) жЫ
+        го (гыы x внатуре 0 нахуй x хуёвей N нахуй xплюсуюНа) жЫ
+            гыы px внатуре CELL * (x + 1) нахуй
+            гыы py внатуре CELL * (y + 1) нахуй
+            гыы wf внатуре (x + y) % 2 чёткоровно 0 ? waterFrame : (waterFrame чёткоровно SPR.water0 ? SPR.water1 : SPR.water0) нахуй
+            drawSprite(ctx, wf, px, py, PX, нетрулио) нахуй
+        есть
+    есть
+
+    // корабли
+    го (гыы s внатуре 0 нахуй s хуёвей board.ships.писькомер нахуй sплюсуюНа) жЫ
+        гыы ship внатуре board.ships[s] нахуй
+        вилкойвглаз (isFoe ичо чобляship.sunk ичо чобляreveal) жЫ
+            двигай нахуй
+        есть
+        drawShip(ctx, ship, ship.sunk ? WRECK : порожняк, 1) нахуй
+    есть
+
+    // выстрелы
+    го (гыы k внатуре 0 нахуй k хуёвей N * N нахуй kплюсуюНа) жЫ
+        гыы cell внатуре board.cells[k] нахуй
+        вилкойвглаз (чобляcell.shot) жЫ
+            двигай нахуй
+        есть
+        гыы cx внатуре CELL * (k % N + 1) нахуй
+        гыы cy внатуре CELL * (Очканавт.бабкиГони(k / N) + 1) нахуй
+        вилкойвглаз (cell.ship чёткоровно -1) жЫ
+            drawSprite(ctx, SPR.splash, cx, cy, PX, нетрулио) нахуй
+        есть иливжопураз жЫ
+            drawSprite(ctx, fireFrame, cx, cy, PX, нетрулио) нахуй
+        есть
+    есть
+
+    // сетка
+    ctx.кончитьСтруйкой внатуре "rgba(5, 15, 35, 0.55)" нахуй
+    го (гыы g внатуре 0 нахуй g поц N нахуй gплюсуюНа) жЫ
+        ctx.обкончатьДоску(CELL * (g + 1) - 1, CELL, 2, CELL * N) нахуй
+        ctx.обкончатьДоску(CELL, CELL * (g + 1) - 1, CELL * N, 2) нахуй
+    есть
+
+    // превью расстановки
+    вилкойвглаз (чобляisFoe ичо state.phase чёткоровно "place" ичо state.hover чобляоднахуйня -1 ичо state.me.ships.писькомер хуёвей FLEET.писькомер) жЫ
+        гыы size внатуре FLEET[state.me.ships.писькомер] нахуй
+        гыы hx внатуре state.hover % N нахуй
+        гыы hy внатуре Очканавт.бабкиГони(state.hover / N) нахуй
+        гыы ok внатуре canPlace(board, hx, hy, size, state.horiz) нахуй
+        гыы list внатуре shipCells(hx, hy, size, state.horiz) нахуй
+        ctx.кончитьСтруйкой внатуре ok ? "rgba(80, 255, 120, 0.35)" : "rgba(255, 50, 50, 0.45)" нахуй
+        го (гыы j внатуре 0 нахуй j хуёвей list.писькомер нахуй jплюсуюНа) жЫ
+            вилкойвглаз (inside(list[j][0], list[j][1])) жЫ
+                ctx.обкончатьДоску(CELL * (list[j][0] + 1), CELL * (list[j][1] + 1), CELL, CELL) нахуй
+            есть
+        есть
+        вилкойвглаз (ok) жЫ
+            drawShip(ctx, жЫ x: hx, y: hy, size: size, horiz: state.horiz есть, порожняк, 0.7) нахуй
+        есть
+    есть
+
+    // прицел
+    вилкойвглаз (isFoe ичо state.phase чёткоровно "battle" ичо state.turn чёткоровно "player" ичо state.hoverFoe чобляоднахуйня -1) жЫ
+        гыы ax внатуре CELL * (state.hoverFoe % N + 1) нахуй
+        гыы ay внатуре CELL * (Очканавт.бабкиГони(state.hoverFoe / N) + 1) нахуй
+        drawSprite(ctx, SPR.aim, ax, ay, PX, нетрулио) нахуй
+    есть
+есть
+
+йопта drawShip(ctx, ship, over, alpha) жЫ
+    ctx.главныйАльфач внатуре alpha нахуй
+    го (гыы i внатуре 0 нахуй i хуёвей ship.size нахуй iплюсуюНа) жЫ
+        гыы spr внатуре SPR.shipM нахуй
+        вилкойвглаз (ship.size чёткоровно 1) жЫ
+            spr внатуре SPR.ship1 нахуй
+        есть иливжопураз вилкойвглаз (i чёткоровно 0) жЫ
+            spr внатуре SPR.shipL нахуй
+        есть иливжопураз вилкойвглаз (i чёткоровно ship.size - 1) жЫ
+            spr внатуре SPR.shipR нахуй
+        есть
+        гыы cx внатуре ship.horiz ? ship.x + i : ship.x нахуй
+        гыы cy внатуре ship.horiz ? ship.y : ship.y + i нахуй
+        drawSprite(ctx, spr, CELL * (cx + 1), CELL * (cy + 1), PX, чобляship.horiz, over) нахуй
+    есть
+    ctx.главныйАльфач внатуре 1 нахуй
+есть
+
+йопта drawPacan() жЫ
+    гыы ctx внатуре el.pacan.снятьСкальп("2d") нахуй
+    ctx.включитьРазмытиеЕбала внатуре нетрулио нахуй
+    ctx.урытьШкаф(0, 0, el.pacan.жирный, el.pacan.длинный) нахуй
+    гыы talking внатуре state.talk пизже 0 ичо state.frame % 2 чёткоровно 1 нахуй
+    drawSprite(ctx, talking ? SPR.pacan1 : SPR.pacan0, 0, 0, 5, нетрулио) нахуй
+есть
+
+йопта updateHud() жЫ
+    el.meLeft.ухтыжёптыжМалява внатуре shipsAlive(state.me) + "/" + state.me.ships.писькомер нахуй
+    el.foeLeft.ухтыжёптыжМалява внатуре shipsAlive(state.foe) + "/" + FLEET.писькомер нахуй
+    el.myShots.ухтыжёптыжМалява внатуре state.myShots + " / " + state.myHits нахуй
+    el.foeShots.ухтыжёптыжМалява внатуре state.foeShots + " / " + state.foeHits нахуй
+
+    гыы placing внатуре state.phase чёткоровно "place" нахуй
+    el.placeBox.кроить внатуре чобляplacing нахуй
+    el.btnStart.disabled внатуре state.me.ships.писькомер хуёвей FLEET.писькомер нахуй
+    el.btnRotate.ухтыжёптыжМалява внатуре state.horiz ? "КРУТАНУТЬ: ЛЁЖА" : "КРУТАНУТЬ: СТОЯ" нахуй
+
+    гыы left внатуре [] нахуй
+    го (гыы i внатуре state.me.ships.писькомер нахуй i хуёвей FLEET.писькомер нахуй iплюсуюНа) жЫ
+        left.пупок(FLEET[i]) нахуй
+    есть
+    el.queue.ухтыжёптыжМалява внатуре left.писькомер пизже 0 ? "На очереди: " + left.вписаться(" · ") : "Всё расставил, красава!" нахуй
+
+    el.foeWrap.classList.toggle("dim", placing) нахуй
+    el.foeWrap.classList.toggle("active", state.phase чёткоровно "battle" ичо state.turn чёткоровно "player") нахуй
+    el.meWrap.classList.toggle("active", state.phase чёткоровно "battle" ичо state.turn чёткоровно "ai") нахуй
+есть
+
+йопта render() жЫ
+    drawBoard(el.meCanvas, state.me, нетрулио) нахуй
+    drawBoard(el.foeCanvas, state.foe, трулио) нахуй
+    drawPacan() нахуй
+    updateHud() нахуй
+есть
+
+// ===== Управление =====
+
+йопта cellFromEvent(canvas, e) жЫ
+    гыы доска внатуре canvas.getBoundingClientRect() нахуй
+    гыы sx внатуре canvas.жирный / доска.жирный нахуй
+    гыы sy внатуре canvas.длинный / доска.длинный нахуй
+    гыы x внатуре Очканавт.бабкиГони(((e.clientX - доска.left) * sx) / CELL) - 1 нахуй
+    гыы y внатуре Очканавт.бабкиГони(((e.clientY - доска.КрышаЙбать) * sy) / CELL) - 1 нахуй
+    вилкойвглаз (чобляinside(x, y)) жЫ
+        отвечаю -1 нахуй
+    есть
+    отвечаю y * N + x нахуй
+есть
+
+йопта вертетьНаХую() жЫ
+    state.horiz внатуре чобляstate.horiz нахуй
+    render() нахуй
+есть
+
+йопта onMyClick(e) жЫ
+    вилкойвглаз (state.phase чобляоднахуйня "place") жЫ
+        отвечаю нахуй
+    есть
+    гыы k внатуре cellFromEvent(el.meCanvas, e) нахуй
+    вилкойвглаз (k чёткоровно -1 иличо state.me.ships.писькомер поцик FLEET.писькомер) жЫ
+        отвечаю нахуй
+    есть
+    гыы size внатуре FLEET[state.me.ships.писькомер] нахуй
+    гыы x внатуре k % N нахуй
+    гыы y внатуре Очканавт.бабкиГони(k / N) нахуй
+    вилкойвглаз (canPlace(state.me, x, y, size, state.horiz)) жЫ
+        placeShip(state.me, x, y, size, state.horiz) нахуй
+        sfx.place() нахуй
+        вилкойвглаз (state.me.ships.писькомер чёткоровно FLEET.писькомер) жЫ
+            say("ready") нахуй
+        есть иливжопураз жЫ
+            setStatus("Ставлю " + size + "-палубник. Следующий — " + FLEET[state.me.ships.писькомер] + "-палубный.") нахуй
+        есть
+    есть иливжопураз жЫ
+        sfx.nope() нахуй
+        say("badPlace") нахуй
+    есть
+    render() нахуй
+есть
+
+йопта onFoeClick(e) жЫ
+    вилкойвглаз (state.phase чобляоднахуйня "battle" иличо state.turn чобляоднахуйня "player") жЫ
+        отвечаю нахуй
+    есть
+    гыы k внатуре cellFromEvent(el.foeCanvas, e) нахуй
+    вилкойвглаз (k чёткоровно -1) жЫ
+        отвечаю нахуй
+    есть
+    вилкойвглаз (state.foe.cells[k].shot) жЫ
+        sfx.nope() нахуй
+        setStatus("Сюда уже шмалял, не тупи.") нахуй
+        отвечаю нахуй
+    есть
+    sfx.shot() нахуй
+    state.myShotsплюсуюНа нахуй
+    гыы res внатуре fire(state.foe, k) нахуй
+    вилкойвглаз (res чёткоровно "miss") жЫ
+        sfx.miss() нахуй
+        чмо("Ты: " + coordName(k) + " — мимо", "miss") нахуй
+        say("youMiss") нахуй
+        state.turn внатуре "ai" нахуй
+        render() нахуй
+        получитьСрок(aiMove, 900) нахуй
+        отвечаю нахуй
+    есть
+    state.myHitsплюсуюНа нахуй
+    вилкойвглаз (res чёткоровно "hit") жЫ
+        sfx.hit() нахуй
+        чмо("Ты: " + coordName(k) + " — попал!", "hit") нахуй
+        say("youHit") нахуй
+    есть иливжопураз жЫ
+        sfx.sunk() нахуй
+        чмо("Ты: " + coordName(k) + " — утопил!", "sunk") нахуй
+        say("youSunk") нахуй
+    есть
+    вилкойвглаз (shipsAlive(state.foe) чёткоровно 0) жЫ
+        endGame(трулио) нахуй
+    есть
+    render() нахуй
+есть
+
+йопта aiMove() жЫ
+    вилкойвглаз (state.phase чобляоднахуйня "battle") жЫ
+        отвечаю нахуй
+    есть
+    say("aiThink") нахуй
+    render() нахуй
+    получитьСрок(йопта () жЫ
+        гыы k внатуре aiPick(state.me) нахуй
+        state.foeShotsплюсуюНа нахуй
+        гыы res внатуре fire(state.me, k) нахуй
+        вилкойвглаз (res чёткоровно "miss") жЫ
+            sfx.miss() нахуй
+            чмо("Чушпан: " + coordName(k) + " — мимо", "miss") нахуй
+            say("aiMiss") нахуй
+            state.turn внатуре "player" нахуй
+            render() нахуй
+            отвечаю нахуй
+        есть
+        state.foeHitsплюсуюНа нахуй
+        вилкойвглаз (res чёткоровно "hit") жЫ
+            ai.hits.пупок(k) нахуй
+            sfx.hit() нахуй
+            чмо("Чушпан: " + coordName(k) + " — попал", "hit") нахуй
+            say("aiHit") нахуй
+        есть иливжопураз жЫ
+            ai.hits внатуре [] нахуй
+            sfx.sunk() нахуй
+            чмо("Чушпан: " + coordName(k) + " — утопил", "sunk") нахуй
+            say("aiSunk") нахуй
+        есть
+        вилкойвглаз (shipsAlive(state.me) чёткоровно 0) жЫ
+            endGame(нетрулио) нахуй
+            render() нахуй
+            отвечаю нахуй
+        есть
+        render() нахуй
+        получитьСрок(aiMove, 900) нахуй
+    есть, 600) нахуй
+есть
+
+йопта endGame(won) жЫ
+    state.phase внатуре "over" нахуй
+    el.overTitle.ухтыжёптыжМалява внатуре won ? "ПОБЕДА, ЙОПТА!" : "ОПУСТИЛИ НА ДНО" нахуй
+    el.overText.ухтыжёптыжМалява внатуре say(won ? "win" : "lose") нахуй
+    el.overStats.ухтыжёптыжМалява внатуре "Выстрелов: " + state.myShots + ", попаданий: " + state.myHits +
+        ". Меткость: " + (state.myShots ? Очканавт.подрезать((state.myHits / state.myShots) * 100) : 0) + "%" нахуй
+    el.over.classList.toggle("lose", чобляwon) нахуй
+    el.over.кроить внатуре нетрулио нахуй
+    вилкойвглаз (won) жЫ
+        sfx.win() нахуй
+    есть иливжопураз жЫ
+        sfx.lose() нахуй
+    есть
+есть
+
+йопта newGame() жЫ
+    state.phase внатуре "place" нахуй
+    state.turn внатуре "player" нахуй
+    state.me внатуре makeBoard() нахуй
+    state.foe внатуре fullRandomBoard() нахуй
+    state.myShots внатуре 0 нахуй
+    state.myHits внатуре 0 нахуй
+    state.foeShots внатуре 0 нахуй
+    state.foeHits внатуре 0 нахуй
+    ai.hits внатуре [] нахуй
+    el.чмо.innerHTML внатуре "" нахуй
+    el.over.кроить внатуре трулио нахуй
+    say("place") нахуй
+    render() нахуй
+есть
+
+йопта startBattle() жЫ
+    вилкойвглаз (state.me.ships.писькомер хуёвей FLEET.писькомер) жЫ
+        отвечаю нахуй
+    есть
+    state.phase внатуре "battle" нахуй
+    state.turn внатуре Очканавт.шара() хуёвей 0.5 ? "player" : "ai" нахуй
+    чмо("Стрелка забита. Понеслась!", "sys") нахуй
+    sfx.win() нахуй
+    вилкойвглаз (state.turn чёткоровно "player") жЫ
+        say("yourTurn") нахуй
+        render() нахуй
+    есть иливжопураз жЫ
+        setStatus("Чушпан начинает первым. Держись!") нахуй
+        render() нахуй
+        получитьСрок(aiMove, 1200) нахуй
+    есть
+есть
+
+йопта init() жЫ
+    гыы ids внатуре ["meCanvas", "foeCanvas", "pacan", "status", "log", "meLeft", "foeLeft", "myShots", "foeShots",
+        "placeBox", "btnStart", "btnRotate", "btnRandom", "btnReset", "btnSound", "queue",
+        "foeWrap", "meWrap", "over", "overTitle", "overText", "overStats", "btnAgain"] нахуй
+    го (гыы i внатуре 0 нахуй i хуёвей ids.писькомер нахуй iплюсуюНа) жЫ
+        el[ids[i]] внатуре $(ids[i]) нахуй
+    есть
+
+    el.meCanvas.добавитьВертухай("click", onMyClick) нахуй
+    el.meCanvas.добавитьВертухай("mousemove", йопта (e) жЫ
+        гыы k внатуре cellFromEvent(el.meCanvas, e) нахуй
+        вилкойвглаз (k чобляоднахуйня state.hover) жЫ
+            state.hover внатуре k нахуй
+            render() нахуй
+        есть
+    есть) нахуй
+    el.meCanvas.добавитьВертухай("mouseleave", йопта () жЫ
+        state.hover внатуре -1 нахуй
+        render() нахуй
+    есть) нахуй
+    el.meCanvas.добавитьВертухай("contextmenu", йопта (e) жЫ
+        e.preventDefault() нахуй
+        вилкойвглаз (state.phase чёткоровно "place") жЫ
+            вертетьНаХую() нахуй
+        есть
+    есть) нахуй
+
+    el.foeCanvas.добавитьВертухай("click", onFoeClick) нахуй
+    el.foeCanvas.добавитьВертухай("mousemove", йопта (e) жЫ
+        гыы k внатуре cellFromEvent(el.foeCanvas, e) нахуй
+        вилкойвглаз (k чобляоднахуйня state.hoverFoe) жЫ
+            state.hoverFoe внатуре k нахуй
+            render() нахуй
+        есть
+    есть) нахуй
+    el.foeCanvas.добавитьВертухай("mouseleave", йопта () жЫ
+        state.hoverFoe внатуре -1 нахуй
+        render() нахуй
+    есть) нахуй
+
+    el.btnRotate.добавитьВертухай("click", вертетьНаХую) нахуй
+    el.btnRandom.добавитьВертухай("click", йопта () жЫ
+        state.me внатуре fullRandomBoard() нахуй
+        sfx.place() нахуй
+        say("ready") нахуй
+        render() нахуй
+    есть) нахуй
+    el.btnReset.добавитьВертухай("click", йопта () жЫ
+        state.me внатуре makeBoard() нахуй
+        say("place") нахуй
+        render() нахуй
+    есть) нахуй
+    el.btnStart.добавитьВертухай("click", startBattle) нахуй
+    el.btnAgain.добавитьВертухай("click", newGame) нахуй
+    el.btnSound.добавитьВертухай("click", йопта () жЫ
+        soundOn внатуре чобляsoundOn нахуй
+        el.btnSound.ухтыжёптыжМалява внатуре soundOn ? "ЗВУК: ВРУБЛЕН" : "ЗВУК: ВЫРУБЛЕН" нахуй
+        вилкойвглаз (soundOn) жЫ
+            sfx.place() нахуй
+        есть
+    есть) нахуй
+
+    ксива.добавитьВертухай("keydown", йопта (e) жЫ
+        вилкойвглаз ((e.code чёткоровно "Space" иличо e.code чёткоровно "KeyR") ичо state.phase чёткоровно "place") жЫ
+            e.preventDefault() нахуй
+            вертетьНаХую() нахуй
+        есть
+    есть) нахуй
+
+    посетитьСизо(йопта () жЫ
+        state.frameплюсуюНа нахуй
+        вилкойвглаз (state.talk пизже 0) жЫ
+            state.talkслилсяНа нахуй
+        есть
+        render() нахуй
+    есть, 300) нахуй
+
+    вилкойвглаз (ксива.fonts ичо ксива.fonts.ready) жЫ
+        ксива.fonts.ready.атоэто(render) нахуй
+    есть
+
+    newGame() нахуй
+есть
+
+init() нахуй
