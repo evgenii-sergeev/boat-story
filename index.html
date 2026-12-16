@@ -22,8 +22,6 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body {
-    height: 100vh;
-    height: 100dvh;
     overflow: hidden;
     background:
       repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 4px),
@@ -32,10 +30,6 @@
     font-family: 'Press Start 2P', monospace;
     font-size: 10px;
     line-height: 1.6;
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: 14px;
-    padding: 12px 16px 16px;
   }
 
   /* пиксельная рамка */
@@ -47,15 +41,40 @@
       0 8px 0 0 var(--dark), 4px 4px 0 0 var(--dark), 8px 0 0 0 var(--dark);
   }
 
+  /* Вся геометрия считается от одного размера поля --s,
+     чтобы левая колонка и коробки с клетками были ровно одной высоты. */
+  .app {
+    height: 100vh;
+    height: 100dvh;
+    container-type: size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .frame {
+    --pad: 16px;
+    --side: 280px;
+    --g: 24px;
+    --hh: 58px;
+    --cw: 24px;
+    --ch: 64px;
+    --s: min(
+      calc((100cqw - 2 * var(--pad) - var(--side) - 2 * var(--g) - 2 * var(--cw)) / 2),
+      calc(100cqh - 2 * var(--pad) - var(--hh) - var(--ch) - 8px),
+      600px);
+    width: calc(var(--side) + 2 * var(--g) + 2 * (var(--s) + var(--cw)));
+  }
+
   header {
+    height: 40px;
+    margin-bottom: 18px;
     display: flex;
     align-items: center;
     gap: 16px;
-    min-width: 0;
   }
   h1 {
     margin: 0;
-    font-size: clamp(14px, 2.4vw, 24px);
+    font-size: clamp(14px, 2.2vw, 24px);
     color: var(--yellow);
     text-shadow: 3px 3px 0 var(--red), 5px 5px 0 var(--dark);
     white-space: nowrap;
@@ -63,22 +82,18 @@
   .sub { color: var(--blue); font-size: 8px; flex: 1; min-width: 0; }
   header button { flex: none; }
 
-  main {
-    display: grid;
-    grid-template-columns: minmax(250px, 300px) 1fr;
-    gap: 24px;
-    min-height: 0;
-  }
+  .stage { display: flex; gap: var(--g); }
 
   .side {
+    width: var(--side);
+    height: calc(var(--s) + var(--ch));
+    flex: none;
     display: flex;
     flex-direction: column;
     gap: 18px;
-    min-height: 0;
-    padding: 4px;
   }
-  .talk { display: flex; align-items: center; gap: 14px; flex: none; }
-  #братан { width: 64px; height: 64px; flex: none; image-rendering: pixelated; }
+  .talk { display: flex; align-items: stretch; gap: 16px; flex: none; }
+  #братан { width: 64px; height: 64px; flex: none; align-self: center; image-rendering: pixelated; }
   .bubble {
     position: relative;
     flex: 1;
@@ -90,7 +105,8 @@
   .bubble::before {
     content: "";
     position: absolute;
-    left: -14px; top: 30px;
+    left: -14px; top: 50%;
+    margin-top: -5px;
     width: 10px; height: 10px;
     background: var(--ink);
   }
@@ -98,7 +114,7 @@
 
   .controls { display: flex; flex-direction: column; gap: 10px; flex: none; padding: 12px; }
   .controls[hidden] { display: none; }
-  .row { display: flex; gap: 10px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   #очередь { font-size: 8px; color: var(--yellow); }
 
   .logbox { flex: 1; min-height: 0; overflow: hidden; padding: 10px 12px; }
@@ -130,31 +146,20 @@
   button.go { background: var(--green); box-shadow: inset -4px -4px 0 0 #1f9a57, 0 4px 0 0 var(--dark); }
   button.ghost { background: var(--blue); box-shadow: inset -4px -4px 0 0 #3473b0, 0 4px 0 0 var(--dark); }
 
-  /* поля подстраиваются под свободное место */
-  .boards {
-    container-type: size;
-    min-height: 0;
-    min-width: 0;
-  }
-  .boards-in {
-    height: 100%;
+  /* коробка поля: 12+12 по бокам, 10+16+8+6+14+10 по вертикали = --cw и --ch */
+  .board {
+    width: calc(var(--s) + var(--cw));
+    height: calc(var(--s) + var(--ch));
+    padding: 10px 12px;
+    flex: none;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--gap);
-    --chrome-w: 40px;
-    --chrome-h: 76px;
-    --s: min(calc((100cqw - var(--gap) - 2 * var(--chrome-w)) / 2), calc(100cqh - var(--chrome-h)));
+    flex-direction: column;
+    transition: opacity .2s;
   }
-  @container (aspect-ratio < 1.05) {
-    .boards-in {
-      flex-direction: column;
-      --s: min(calc(100cqw - var(--chrome-w)), calc((100cqh - var(--gap)) / 2 - var(--chrome-h)));
-    }
-  }
-  .board { padding: 10px 12px; transition: opacity .2s; }
   .board h2 {
     margin: 0 0 8px;
+    height: 16px;
+    line-height: 16px;
     font-size: 10px;
     display: flex;
     justify-content: space-between;
@@ -170,29 +175,54 @@
     display: block;
     width: var(--s);
     height: var(--s);
+    flex: none;
+    margin: 0 auto;
     image-rendering: pixelated;
     cursor: crosshair;
   }
-  .stat { font-size: 8px; color: var(--blue); margin-top: 6px; }
+  .stat { font-size: 8px; color: var(--blue); margin-top: 6px; height: 14px; line-height: 14px; white-space: nowrap; overflow: hidden; }
 
   /* низкий экран: прячем понятия */
-  @media (max-height: 640px) {
+  @media (max-height: 680px) {
     .help { display: none; }
   }
 
-  /* узкий экран: всё в колонку, базар и понятия прячем */
+  /* узкий экран: всё в одну колонку одной ширины, базар и понятия прячем */
   @media (max-width: 820px) {
-    body { padding: 10px; gap: 10px; }
+    .frame {
+      --pad: 10px;
+      --g: 12px;
+      --hh: 52px;
+      --top: 190px;
+      --s: min(
+        calc(100cqw - 2 * var(--pad) - var(--cw)),
+        calc((100cqh - 2 * var(--pad) - var(--hh) - var(--top) - 2 * var(--g) - 2 * var(--ch) - 8px) / 2));
+      width: calc(100cqw - 2 * var(--pad));
+    }
+    header { margin-bottom: 12px; }
     .sub { display: none; }
-    main { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 12px; }
-    .side { gap: 10px; }
+    .stage { flex-direction: column; align-items: stretch; }
+    .side { width: auto; height: auto; gap: 12px; }
     .logbox, .help { display: none; }
     #братан { width: 48px; height: 48px; }
     .bubble { min-height: 52px; padding: 8px 10px; }
-    .bubble::before { top: 20px; }
     .controls { padding: 8px; gap: 8px; }
     button { font-size: 8px; padding: 8px 6px; }
-    .boards-in { --chrome-w: 32px; --chrome-h: 66px; --gap: 14px; }
+    .board { width: auto; }
+  }
+
+  /* узкий, но не вытянутый экран: поля рядом — так они крупнее */
+  @media (max-width: 820px) and (min-aspect-ratio: 10/16) {
+    .frame {
+      --s: min(
+        calc((100cqw - 2 * var(--pad) - var(--g) - 2 * var(--cw)) / 2),
+        calc(100cqh - 2 * var(--pad) - var(--hh) - var(--top) - var(--g) - var(--ch) - 8px));
+      width: calc(var(--g) + 2 * (var(--s) + var(--cw)));
+    }
+    .stage { flex-direction: row; flex-wrap: wrap; }
+    .side { flex-basis: 100%; }
+    .board { width: calc(var(--s) + var(--cw)); }
+    .stat { font-size: 7px; }
   }
 
   #финал {
@@ -214,13 +244,15 @@
 </style>
 </head>
 <body>
+<div class="app">
+<div class="frame">
   <header>
     <h1>ШЛЮПОШНАЯ ИСТОРИЯ</h1>
     <div class="sub">написано на YoptaScript, чисто по понятиям</div>
     <button id="кнЗвук" class="ghost">ЗВУК: ВРУБЛЕН</button>
   </header>
 
-  <main>
+  <main class="stage">
     <aside class="side">
       <div class="talk">
         <canvas id="братан" width="80" height="80"></canvas>
@@ -230,7 +262,7 @@
       <div class="controls px" id="блокРасстановки">
         <div id="очередь"></div>
         <div class="row">
-          <button id="кнКрутить">КРУТАНУТЬ</button>
+          <button id="кнКрутить">КРУТИ</button>
           <button id="кнРаскидать" class="ghost">РАСКИДАТЬ</button>
         </div>
         <div class="row">
@@ -253,8 +285,6 @@
       </div>
     </aside>
 
-    <div class="boards">
-      <div class="boards-in">
         <section class="board px" id="рамкаСвоя">
           <h2>ТВОЯ ХАТА <span id="свойОстаток">0/0</span></h2>
           <canvas class="grid" id="холстМой" width="352" height="352"></canvas>
@@ -266,9 +296,9 @@
           <canvas class="grid" id="холстЧужой" width="352" height="352"></canvas>
           <div class="stat">Ты шмалял / попал: <span id="свойСчёт">0 / 0</span></div>
         </section>
-      </div>
-    </div>
   </main>
+</div>
+</div>
 
   <div id="финал" hidden>
     <div class="overbox px">
@@ -279,7 +309,7 @@
     </div>
   </div>
 
-  <script type="text/x-yoptascript" src="game.yopta"></script>
-  <script src="yopta.js"></script>
+  <script type="text/x-yoptascript" src="game.yopta?v=4"></script>
+  <script src="yopta.js?v=4"></script>
 </body>
 </html>
