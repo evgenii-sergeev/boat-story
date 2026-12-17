@@ -53,6 +53,7 @@ python3 -m http.server 8000
 | `index.html` | разметка и пиксельные стили |
 | `game.yopta` | вся игра на YoptaScript |
 | `yopta.js` | компилятор YoptaScript v2.0.6 из [samgozman/YoptaScript](https://github.com/samgozman/YoptaScript) (MIT) |
-| `docs/screenshot.png` | картинка для ридми |
+| `docs/screenshot.png` | картинка для ридми и превьюхи в соцсетях |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | пиксельная шлюпка во вкладке и на домашнем экране |
 
 Шрифт — [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P). Спрайты нарисованы прямо в коде строками по 8×8 пикселей.
